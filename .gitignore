@@ -1,0 +1,7 @@
+# Ignore large research files
+*.html
+*.htm
+*_files/
+*.txt
+*_old.css
+memory.md

@@ -1,0 +1,174 @@
+/*  
+  X Pro / TweetDeck — cleaned theme overrides  
+  
+  Main background:   #15202b  
+  Panel background:  #14171a  
+  Borders / lines:   #14171a  
+  Scrollbar thumb:   #38444d  
+  Scrollbar hover:   #657786  
+  
+  Notes:  
+  - X Pro uses atomic .r-* classes that can change over time.  
+  - For the missing right border, this uses a more stable selector:  
+    section[role="region"][tabindex="0"]  
+  - Removed unsafe border targets like .r-1adg3ll / .r-1phboty  
+    because those are reused on avatars, images, and media.  
+*/
+
+/* Redact Promoted & Pinned Tweets (Fill with panel color) */
+article[data-testid="tweet"]:has(svg path[d^="M19.498 3h-15"]),
+article[data-testid="tweet"]:has(svg path[d^="M7 4.5C7 3.12"]) {
+  background-color: var(--xp-bg-panel) !important;
+  max-height: 20px !important;
+  overflow: hidden !important;
+  border-bottom: 2px solid var(--xp-border) !important;
+  cursor: default !important;
+}
+article[data-testid="tweet"]:has(svg path[d^="M19.498 3h-15"]) *,
+article[data-testid="tweet"]:has(svg path[d^="M7 4.5C7 3.12"]) * {
+  display: none !important;
+}
+
+:root {
+  --xp-bg-main: #15202b;
+  --xp-bg-panel: #14171a;
+  --xp-border: #14171a;
+  --xp-scroll-thumb: #38444d;
+  --xp-scroll-thumb-hover: #657786;
+}
+
+/* =========================  
+   Main backgrounds  
+   ========================= */
+
+/* Pitch-black / main dark areas */
+.r-kemksi {
+  background-color: var(--xp-bg-main) !important;
+}
+
+/* Standard panel backgrounds */
+.r-1m3jxhj,
+.r-14lw9ot {
+  background-color: var(--xp-bg-panel) !important;
+}
+
+/* Column gap / margin background */
+.r-1fkb3t2 {
+  background-color: var(--xp-bg-panel) !important;
+}
+
+/* Empty column container / add-column area */
+.r-1jocfgc {
+  background-color: var(--xp-bg-main) !important;
+}
+
+/* Right panel grey background */
+.r-x572qd {
+  background-color: var(--xp-bg-main) !important;
+}
+
+/* Force specific inline grey backgrounds to match */
+*[style*="background-color: rgb(62, 65, 68)"],
+*[style*="background-color: rgba(62, 65, 68, 1)"] {
+  background-color: var(--xp-bg-main) !important;
+}
+
+/* =========================  
+   Hover states  
+   ========================= */
+
+.r-1sw30gj:not(.r-172uzmj):not(.r-1do0ivh):not(.r-1kbdv8c *):not([data-testid*="Carousel-Nav"]):not([data-testid*="Carousel-Nav"] *):not([data-testid="swipe-to-dismiss"]):not([data-testid="swipe-to-dismiss"] *):not(.r-12vffkv):not(.r-l5o3uw):not([aria-label^="New posts"]):not([data-testid="modal-overlay"]):not([data-testid="modal-overlay"] *):not(.r-1ce3o0f):not(.r-1ce3o0f *):not([role="menu"]):not([role="menu"] *):not([role="menuitem"]):not([role="menuitem"] *):not([role="dialog"]):not([role="dialog"] *):hover,
+.r-13wfysu:not(.r-172uzmj):not(.r-1do0ivh):not(.r-1kbdv8c *):not([data-testid*="Carousel-Nav"]):not([data-testid*="Carousel-Nav"] *):not([data-testid="swipe-to-dismiss"]):not([data-testid="swipe-to-dismiss"] *):not(.r-12vffkv):not(.r-l5o3uw):not([aria-label^="New posts"]):not([data-testid="modal-overlay"]):not([data-testid="modal-overlay"] *):not(.r-1ce3o0f):not(.r-1ce3o0f *):not([role="menu"]):not([role="menu"] *):not([role="menuitem"]):not([role="menuitem"] *):not([role="dialog"]):not([role="dialog"] *):hover,
+.r-o7ynqc:not(.r-172uzmj):not(.r-1do0ivh):not(.r-1kbdv8c *):not([data-testid*="Carousel-Nav"]):not([data-testid*="Carousel-Nav"] *):not([data-testid="swipe-to-dismiss"]):not([data-testid="swipe-to-dismiss"] *):not(.r-12vffkv):not(.r-l5o3uw):not([aria-label^="New posts"]):not([data-testid="modal-overlay"]):not([data-testid="modal-overlay"] *):not(.r-1ce3o0f):not(.r-1ce3o0f *):not([role="menu"]):not([role="menu"] *):not([role="menuitem"]):not([role="menuitem"] *):not([role="dialog"]):not([role="dialog"] *):not([aria-label="Close"]):not([aria-label="Hide post"]):hover {
+  background-color: var(--xp-bg-main) !important;
+  box-shadow: none !important;
+}
+
+/* Suppress highlight overlays or filters, EXCEPT in gallery view, carousel nav, modals, and targeted interactive elements */
+.r-q86fao:not([data-testid="swipe-to-dismiss"]):not([data-testid="swipe-to-dismiss"] *):not([data-testid*="Carousel-Nav"]):not([data-testid*="Carousel-Nav"] *):not(.r-12vffkv):not(.r-l5o3uw):not([aria-label^="New posts"]):not([data-testid="modal-overlay"]):not([data-testid="modal-overlay"] *):not(.r-1ce3o0f):not(.r-1ce3o0f *):not([role="menu"]):not([role="menu"] *):not([role="menuitem"]):not([role="menuitem"] *):not([role="dialog"]):not([role="dialog"] *):hover,
+.r-1udh08x:not([data-testid="swipe-to-dismiss"]):not([data-testid="swipe-to-dismiss"] *):not([data-testid*="Carousel-Nav"]):not([data-testid*="Carousel-Nav"] *):not(.r-12vffkv):not(.r-l5o3uw):not([aria-label^="New posts"]):not([data-testid="modal-overlay"]):not([data-testid="modal-overlay"] *):not(.r-1ce3o0f):not(.r-1ce3o0f *):not([role="menu"]):not([role="menu"] *):not([role="menuitem"]):not([role="menuitem"] *):not([role="dialog"]):not([role="dialog"] *):hover {
+  background-color: transparent !important;
+  filter: none !important;
+}
+
+/* =========================  
+   Borders / dividers  
+   ========================= */
+
+/* Robust outer column selector */
+section[role="region"][tabindex="0"] {
+  position: relative !important;
+  box-sizing: border-box !important;
+  background-color: var(--xp-bg-panel) !important;
+}
+
+/* Force visible 2px left/right borders on each column */
+section[role="region"][tabindex="0"]::before,
+section[role="region"][tabindex="0"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--xp-border);
+  pointer-events: none;
+  z-index: 20;
+}
+
+section[role="region"][tabindex="0"]::before {
+  left: 0;
+}
+
+section[role="region"][tabindex="0"]::after {
+  right: 0;
+}
+
+/* Tweet separators */
+article[data-testid="tweet"] {
+  border-bottom: 2px solid var(--xp-border) !important;
+}
+
+/* Legacy atomic fallbacks with corrected class names */
+.r-j5o655 {
+  border-bottom: 2px solid var(--xp-border) !important;
+}
+
+.r-1aybg54 {
+  border-right: 2px solid var(--xp-border) !important;
+  border-inline-end: 2px solid var(--xp-border) !important;
+}
+
+/* Horizontal border bottom */
+.r-1igl3o0,
+.r-38sf4c {
+  border-bottom-color: var(--xp-border) !important;
+}
+
+/* =========================  
+   Scrollbars  
+   ========================= */
+
+* {
+  scrollbar-color: var(--xp-scroll-thumb) var(--xp-bg-main) !important;
+}
+
+::-webkit-scrollbar {
+  width: 14px !important;
+  height: 14px !important;
+  background: var(--xp-bg-main) !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--xp-scroll-thumb) !important;
+  border: 3px solid var(--xp-bg-main) !important;
+  border-radius: 7px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--xp-scroll-thumb-hover) !important;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--xp-bg-main) !important;
+  border-left: 2px solid var(--xp-scroll-thumb) !important;
+}
