@@ -5,3 +5,4 @@
 *.txt
 *_old.css
 memory.md
+.env
